@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: mart_pagos_mensual
+    description: >
+      Monthly payments, for the Claims monthly report. Grain: one row per month (the month of fecha_movimiento).
+      n_pagos is the number of payments in the month and pagado the amount paid. It reconciles with fct_pagos.
+    columns:
+      - name: mes
+        description: "First day of the month of the payment (fecha_movimiento). Primary key."
+        data_tests: [unique, not_null]
+      - name: n_pagos
+        description: "Number of payments in the month."
+      - name: pagado
+        description: "Amount paid in the month."
+        data_tests: [no_negativo]
