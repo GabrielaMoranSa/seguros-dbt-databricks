@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: int_poliza_tramos
+    description: "Grain: one row per policy and coverage period from stg_mov_polizas."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [poliza_id, desde]
+      - dbt_utils.mutually_exclusive_ranges:
+          name: tramos_sin_solapes
+          arguments:
+            lower_bound_column: desde
+            upper_bound_column: "coalesce(hasta, date'9999-12-31')"
+            partition_by: poliza_id
+            gaps: allowed
