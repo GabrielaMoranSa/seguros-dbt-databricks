@@ -1,0 +1,28 @@
+version: 2
+
+unit_tests:
+  - name: ut_desempate_misma_fecha_efecto
+    description: >
+      Two movements of one policy with the same fecha_efecto: an ALTA and an ANULACION with effect on the same day, registered on two different days.
+    model: int_estado_poliza
+    given:
+      - input: ref('stg_mov_polizas')
+        rows:
+          - {movimiento_id: 'P1-1', poliza_id: 1, tipo_movimiento: 'ALTA', fecha_movimiento: '2026-01-10', fecha_efecto: '2026-01-10', prima_anual: 412.50}
+          - {movimiento_id: 'P1-2', poliza_id: 1, tipo_movimiento: 'ANULACION', fecha_movimiento: '2026-01-12', fecha_efecto: '2026-01-10', prima_anual: 412.50}
+    expect:
+      rows:
+        - {poliza_id: 1, prima_anual: 412.50, estado: 'Anulada', fecha_efecto: '2026-01-10', fecha_registro: '2026-01-12 00:00:00'}
+  - name: ut_rehabilitacion
+    description: >
+      Three movements of one policy when you activate a policy, then cancel and then reinstate.
+    model: int_estado_poliza 
+    given:
+      - input: ref('stg_mov_polizas')
+        rows:
+          - {movimiento_id: 'P2-1', poliza_id: 2, tipo_movimiento: 'ALTA', fecha_movimiento: '2026-01-15', fecha_efecto: '2026-01-12', prima_anual: 2000}
+          - {movimiento_id: 'P2-2', poliza_id: 2, tipo_movimiento: 'ANULACION', fecha_movimiento: '2026-02-02', fecha_efecto: '2026-01-31', prima_anual: 2000}
+          - {movimiento_id: 'P2-3', poliza_id: 2, tipo_movimiento: 'REHABILITACION', fecha_movimiento: '2026-02-06', fecha_efecto: '2026-02-05', prima_anual: 2500}
+    expect:
+      rows:
+        - {poliza_id: 2, estado: 'Vigente', fecha_registro: '2026-02-06 00:00:00', fecha_efecto: '2026-02-05', prima_anual: 2500}

@@ -14,4 +14,4 @@ select
     fecha_efecto,
     cast(fecha_movimiento as TIMESTAMP) as fecha_registro
  from movimientos_numerados 
-where orden = 1;
+where orden = 1
