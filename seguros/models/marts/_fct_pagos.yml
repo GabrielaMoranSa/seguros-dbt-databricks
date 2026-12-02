@@ -8,14 +8,25 @@ models:
       Each run reprocesses the last 2 days before the latest loaded date,
       so a batch that arrives up to 2 days late is picked up.
       A batch that arrives more than 2 days late is not loaded and no test catches it.
+    config:
+      contract:
+        enforced: true
+      on_schema_change: append_new_columns
     columns:
       - name: movimiento_id
+        data_type: string
         data_tests: [unique, not_null]
+      - name: siniestro_id
+        data_type: string
       - name: poliza_id
+        data_type: bigint
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_poliza')
                 field: poliza_id
+      - name: fecha_movimiento
+        data_type: date
       - name: pago
+        data_type: decimal(12,2)
         data_tests: [no_negativo]

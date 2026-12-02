@@ -44,6 +44,8 @@ models:
   - name: dim_poliza
     description: "Policies. Grain: one row per policy. Built from stg_polizas, plus the stg_siniestros policies that only appear in stg_siniestros: they get region RSinPoliza and NULL attributes."
     config:
+      contract:
+        enforced: true
       meta:
         owner: Underwriting
       databricks_tags:
@@ -51,24 +53,35 @@ models:
     columns:
       - name: poliza_id
         description: "Policy ID (IDpol in the source). Primary key."
+        data_type: bigint
+        constraints:
+          - type: not_null
         data_tests: [unique, not_null]
         databricks_tags: 
           sensibilidad: personal
       - name: edad_conductor
         description: "Driver's age, in years. Personal data: it describes an identifiable person"
+        data_type: bigint
         databricks_tags: 
           sensibilidad: personal
       - name: coeficiente_bonus_malus
         description: "Bonus-malus coefficient of the driver:  100 is neutral,below means good and above means bad. Personal data: it describes an identifiable person"
+        data_type: bigint
         databricks_tags: 
           sensibilidad: personal  
+      - name: antiguedad_vehiculo
+        data_type: bigint
+      - name: area
+        data_type: string
       - name: codigo_region
+        data_type: string
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_region')
                 field: codigo_region
       - name: vehiculo_key
+        data_type: string
         data_tests:
           - relationships:
               arguments:
