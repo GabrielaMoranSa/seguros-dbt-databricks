@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: mart_combined_ratio
+    description: "Combined ratio by month. Grain: one row per month. loss_ratio = incurrido / prima_devengada; ratio_gastos = acquisition and administration expenses / prima_devengada; combined_ratio = loss_ratio + ratio_gastos. Below 1, the month makes money on its insurance business; above 1, it loses money (investment income not included). The expenses come from the gastos_sinteticos seed, which is synthetic. February only goes up to the cut-off date (datos_hasta)."
+    config:
+      meta:
+        owner: Finance
+    columns:
+      - name: mes
+        description: "First day of the month. Primary key."
+        data_tests: [unique, not_null]
+      - name: datos_hasta
+        description: "Last day of the month covered by the expenses seed."
+      - name: prima_devengada
+        description: "Earned premium of the month, from mart_siniestralidad."
+      - name: incurrido
+        description: "Incurred claims of the month, from mart_siniestralidad."
+      - name: gastos
+        description: "Acquisition plus administration expenses of the month, from the seed."
+      - name: loss_ratio
+        description: "incurrido / prima_devengada."
+      - name: ratio_gastos
+        description: "gastos / prima_devengada."
+      - name: combined_ratio
+        description: "(incurrido + gastos) / prima_devengada, that is, loss_ratio + ratio_gastos."

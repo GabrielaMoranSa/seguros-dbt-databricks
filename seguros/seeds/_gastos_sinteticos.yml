@@ -1,0 +1,23 @@
+version: 2
+
+seeds:
+  - name: gastos_sinteticos
+    description: "SYNTHETIC expenses, made up for this course: they are not real data and the generator does not produce them. Acquisition and administration expenses of the motor portfolio. Grain: one row per month. January covers the whole month; February only goes up to 2026-02-14, the last loaded day (datos_hasta)."
+    config:
+      meta:
+        owner: Finance
+      column_types:
+        mes: date
+        gastos_adquisicion: decimal(12,2)
+        gastos_administracion: decimal(12,2)
+        datos_hasta: date
+    columns:
+      - name: mes
+        description: "First day of the month. Primary key."
+        data_tests: [unique, not_null]
+      - name: gastos_adquisicion
+        description: "Acquisition expenses of the month: commissions and sales costs."
+      - name: gastos_administracion
+        description: "Administration expenses of the month: staff, systems and offices."
+      - name: datos_hasta
+        description: "Last day of the month covered by these expenses."

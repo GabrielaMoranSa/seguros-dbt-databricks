@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: mart_siniestralidad
+    config:
+      meta:
+        owner: Finance
