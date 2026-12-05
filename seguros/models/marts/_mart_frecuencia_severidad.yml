@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: mart_frecuencia_severidad
+    description: "Claim frequency and severity by region, over everything loaded. Grain: one row per region with exposure, also those without claims."
+    config:
+      meta:
+        owner: Underwriting
+    data_tests:
+      - dbt_utils.accepted_range:
+          name: frecuencia_en_rango
+          column_name: frecuencia
+          arguments:
+            min_value: 0
+            max_value: 1
+      - dbt_utils.accepted_range:
+          name: severidad_en_rango
+          column_name: severidad
+          arguments:
+            min_value: 0
+            max_value: 100000 
+    columns:
+      - name: codigo_region
+        data_tests:
+          - not_null
+          - unique
