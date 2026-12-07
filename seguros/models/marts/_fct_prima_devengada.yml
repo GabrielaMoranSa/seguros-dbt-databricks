@@ -1,6 +1,7 @@
 version: 2
 models:
   - name: fct_prima_devengada
+    description: "Earned premium—the part of the policy price that belongs to the time period already passed, plus exposure (how much time the policy was active). One policy in one time period (one month)."
     config:
       meta:
         owner: Finance

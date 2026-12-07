@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: mart_siniestralidad
+    description: "Claims results, how much money was paid or reserved for claims compared to earned premium, claims paid, reserve and loss ratio. One region per month"
     config:
       meta:
         owner: Finance
