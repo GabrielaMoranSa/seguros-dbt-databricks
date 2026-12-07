@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: mart_triangulo_pagos
+    config:
+      meta:
+        owner: Finance
