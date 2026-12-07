@@ -6,6 +6,7 @@
 | Movimientos de siniestro · una fila por movimiento de siniestro | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Pagos (W6) · una fila por pago(movimiento_id)| ✓ | ✓ | ✓ | ✓ | ✓ |
 | Cobros de primas (W7) · una fila por cobro | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Siniestralidad (W8) · una fila por region y mes | — | ✓ | — | — | ✓ |
 
 Cliente:  no tiene información del cliente, lo traería una tabla de clientes donde traiga todo el perfil.
 Vehículo: sale de la tabla de freq, se dejo combinada con 235 vehiculos para utilizarla en dimvehiculo
