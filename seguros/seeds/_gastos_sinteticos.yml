@@ -2,7 +2,7 @@ version: 2
 
 seeds:
   - name: gastos_sinteticos
-    description: "SYNTHETIC expenses, made up for this course: they are not real data and the generator does not produce them. Acquisition and administration expenses of the motor portfolio. Grain: one row per month. January covers the whole month; February only goes up to 2026-02-14, the last loaded day (datos_hasta)."
+    description: "SYNTHETIC expenses, made up: they are not real data and the generator does not produce them. Acquisition and administration expenses of the motor portfolio. Grain: one row per month. January and February cover the whole month; February goes up to 2026-02-28, the last loaded day (datos_hasta)."
     config:
       meta:
         owner: Finance
