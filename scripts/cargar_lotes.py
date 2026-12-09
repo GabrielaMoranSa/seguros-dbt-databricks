@@ -1,6 +1,7 @@
 """Carga los lotes del ciclo de vida en workspace.raw. Mismo camino que el loader de freMTPL2.
 
-Sube cada archivo de data/lotes/ al volumen y reconstruye con todos ellos las dos tablas de raw. Se puede lanzar
+Sube cada archivo de data/lotes/ al volumen y reconstruye con todos ellos las cuatro tablas de raw: los movimientos de
+pólizas y de siniestros, los recibos y los cobros. Se puede lanzar
 las veces que haga falta: los archivos se pisan por su nombre y la tabla se reconstruye entera.
 
 Uso, desde la raíz del repo y con las tres variables de entorno:
@@ -11,12 +12,13 @@ import sys
 from pathlib import Path
 
 from cargar_fremtpl2 import VOLUMEN, conectar, configurar_logging
-from generar_lotes import COLUMNAS_POLIZAS, COLUMNAS_SINIESTROS
+from generar_lotes import COLUMNAS_COBROS, COLUMNAS_POLIZAS, COLUMNAS_RECIBOS, COLUMNAS_SINIESTROS
 from validaciones import validar_estructura
 
 log = logging.getLogger("loader")
 LOTES = Path("data/lotes")
-TABLAS = {"mov_polizas": set(COLUMNAS_POLIZAS), "mov_siniestros": set(COLUMNAS_SINIESTROS)}
+TABLAS = {"mov_polizas": set(COLUMNAS_POLIZAS), "mov_siniestros": set(COLUMNAS_SINIESTROS),
+          "recibos": set(COLUMNAS_RECIBOS), "cobros": set(COLUMNAS_COBROS)}
 
 
 def validar_lotes(prefijo, columnas):
