@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: mart_conciliacion_cobros
+    description: "My reconciliation is to match the payment with its receipt at the cutoff date. cobrado: fully paid, nothing to do; parcial: partially paid, collection management; pendiente: unpaid, collection management and sin_recibo: the payment doesn't have a receipt, investigate which receipt it belongs to"
+    config:
+      meta:
+        owner: Finance
