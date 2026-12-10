@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_recibos
+    description: "Staging of raw.recibos, the premium receipts (recibos) issued to policies: fixed types"
+    config:
+      meta:
+        owner: Finance
+    columns:
+      - name: recibo_id
+        data_tests: [unique, not_null]
+  - name: stg_cobros
+    description: "Staging of raw.cobros, the collections (cobros) received from the bank: fixed types, and an empty recibo_id is set to NULL"
+    config:
+      meta:
+        owner: Finance
+    columns:
+      - name: cobro_id
+        data_tests: [unique, not_null]
+      - name: recibo_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_recibos')
+                field: recibo_id
+              config:
+                severity: warn

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: workspace
+    schema: raw
+    tables:
+      - name: recibos
+        description: "Daily batches of generated premium receipts (recibos), synthetic data: policy, issue date, due date and amount"
+      - name: cobros
+        description: "Daily batches of generated collections (cobros) from the bank, synthetic data: the receipt paid, policy, collection date and amount"
