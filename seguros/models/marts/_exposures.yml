@@ -1,0 +1,25 @@
+exposures:
+  - name: informe_siniestralidad
+    label: Informe de siniestralidad
+    type: dashboard
+    description: >
+      Monthly loss ratio report for the management committee: the loss ratio by month and region,
+      claim frequency and severity, and the month-end picture of open claims with their reserves.
+    depends_on:
+      - ref('mart_siniestralidad')
+      - ref('mart_frecuencia_severidad')
+      - ref('fct_siniestros_mensual')
+    owner:
+      name: Claims
+
+  - name: informe_cobros
+    label: Informe de cobros
+    type: dashboard
+    description: >
+      Premium collection report for the team that manages collections: every receipt already due at
+      the cut-off date, with what was collected and its status (collected, partial or outstanding),
+      and the bank payments that match no receipt.
+    depends_on:
+      - ref('mart_conciliacion_cobros')
+    owner:
+      name: Finance
